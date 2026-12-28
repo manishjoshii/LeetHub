@@ -2,14 +2,14 @@ class Solution {
     public boolean isValid(String s) {
         Stack<Character> st = new Stack<>();
 
-        for (char c : s.toCharArray()) {
-            if (c == '(' || c == '{' || c == '[') {
-                st.push(c);
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) == '(' || s.charAt(i) == '[' || s.charAt(i) == '{') {
+                st.push(s.charAt(i));
             } else if (st.isEmpty()) {
                 return false;
-            } else if ((st.peek() == '(' && c == ')') ||
-                    (st.peek() == '{' && c == '}') ||
-                    (st.peek() == '[' && c == ']')) {
+            } else if ((st.peek() == '(' && s.charAt(i) == ')') ||
+                    (st.peek() == '[' && s.charAt(i) == ']') ||
+                    (st.peek() == '{' && s.charAt(i) == '}')) {
                 st.pop();
             } else {
                 return false;
