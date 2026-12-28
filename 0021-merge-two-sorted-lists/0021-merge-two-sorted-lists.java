@@ -9,22 +9,19 @@
  * }
  */
 class Solution {
-    public ListNode mergeTwoLists(ListNode h1, ListNode h2) {
-        if (h1 == null) {
-            return h2;
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        if (list1 == null) {
+            return list2;
+        } else if (list2 == null) {
+            return list1;
         }
-        if (h2 == null) {
-            return h1;
-        }
-
-        ListNode head;
-
-        if (h1.val <= h2.val) {
-            head = h1;
-            head.next = mergeTwoLists(h1.next, h2);
+        ListNode head = null;
+        if (list1.val <= list2.val) {
+            head = list1;
+            head.next = mergeTwoLists(list1.next, list2);
         } else {
-            head = h2;
-            head.next = mergeTwoLists(h1, h2.next);
+            head = list2;
+            head.next = mergeTwoLists(list1, list2.next);
         }
 
         return head;
