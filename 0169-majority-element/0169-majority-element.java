@@ -1,16 +1,15 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int answer = 0, count = 0;
+        int count = 0, curr = nums[0];
+
         for (int n : nums) {
-            if (count == 0) {
-                answer = n;
-            }
-            if (answer == n) {
+            if (curr == n || count <= 0) {
                 count++;
+                curr = n;
             } else {
                 count--;
             }
         }
-        return answer;
+        return curr;
     }
 }
