@@ -1,27 +1,23 @@
 class Solution {
     public int[] findMissingAndRepeatedValues(int[][] grid) {
-        int n = grid.length;
-        int count[] = new int[n * n + 1];
+        int n = grid.length * grid.length;
+        Set<Integer> set = new HashSet<Integer>();
+        int repeatedNumber = 0, missingNumber = 0;
+        int expectedSum = (n * (n + 1)) / 2;
+        int sum = 0;
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                count[grid[i][j]]++;
+        for (int[] nums : grid) {
+            for (int m : nums) {
+                sum += m;
+                if (set.contains(m)) {
+                    repeatedNumber = m;
+                }
+                set.add(m);
             }
         }
 
-        int repetitive = 0;
-        int missing = 0;
-        for (int i = 0; i < count.length; i++) {
-            if (count[i] == 2) {
-                repetitive = i;
-            } else if (count[i] == 0) {
-                missing = i;
-            }
+        missingNumber = expectedSum + repeatedNumber - sum;
 
-        }
-        int ans[] = { repetitive, missing };
-
-        return ans;
-
+        return new int[] { repeatedNumber, missingNumber };
     }
 }
